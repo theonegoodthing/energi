@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elkollen SE3 – Priser, Väder Donsö & Realtid</title>
+  <title>Elkollen SE3 – Priser, Väder Donsö & Nibe Realtid</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -34,6 +34,45 @@
       margin: 0 auto;
     }
 
+    /* --- ANIMATIONER FÖR IKONER & ENERGIFLÖDE --- */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.3)); }
+      50% { transform: scale(1.14); opacity: 1; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8)); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .anim-pulse {
+      animation: pulseGlow 2.2s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    .anim-spin {
+      animation: spinSlow 4s linear infinite;
+      transform-origin: center;
+    }
+
+    .anim-wave {
+      animation: waveFloat 1.8s infinite ease-in-out;
+    }
+
+    .flow-line-animated {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1s linear infinite;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -60,8 +99,86 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    /* --- ENERGIFLÖDES-PANEL --- */
+    .flow-card {
+      background: linear-gradient(145deg, #1e293b 0%, #162032 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .flow-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .flow-node {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 150px;
+      text-align: center;
+      flex: 1;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .flow-node.active-node {
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.08);
+    }
+
+    .flow-node-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+    }
+
+    .flow-node-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .flow-node-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .flow-connector {
+      flex: 0.8;
+      min-width: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .flow-wrapper {
+        flex-direction: column;
+      }
+      .flow-node {
+        width: 100%;
+      }
+      .flow-connector {
+        transform: rotate(90deg);
+        margin: 12px 0;
+      }
+    }
+
+    /* 4 kolumner på desktop för 8 nyckeltalskort */
     .grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -88,12 +205,19 @@
       padding: 20px;
     }
 
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
     .card-title {
       color: var(--muted);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-bottom: 8px;
     }
 
     .big-value {
@@ -106,6 +230,44 @@
       font-size: 0.82rem;
       margin-top: 6px;
       line-height: 1.4;
+    }
+
+    /* --- NIBE DRIFTÖVERSIKT (3x2 RUTNÄT SOM PÅ BILDEN) --- */
+    .nibe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .nibe-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .nibe-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .nibe-item-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nibe-item-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .chart-container {
@@ -247,6 +409,12 @@
       border: 1px solid var(--card-border);
     }
 
+    .btn-xs {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
     .status-dot {
       height: 8px;
       width: 8px;
@@ -364,7 +532,12 @@
 
   <header>
     <div>
-      <h1>⚡ Elkollen <span class="badge">SE3 • Donsö</span></h1>
+      <h1>
+        <svg class="anim-pulse" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        Elkollen <span class="badge">SE3 • Donsö</span>
+      </h1>
       <div class="sub-value" id="dateDisplay">Laddar datum...</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -373,10 +546,70 @@
     </div>
   </header>
 
+  <!-- ANIMERAT ENERGIFLÖDE: ELNÄT -> HUS -> NIBE 270 SPLIT -->
+  <div class="flow-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+      <div class="card-title" style="margin-bottom:0;">Energiflöde i realtid</div>
+      <div class="sub-value" style="margin-top:0;" id="flowStatusCaption">Elnät (Ellevio) → Villa Donsö → Nibe 270 Split</div>
+    </div>
+
+    <div class="flow-wrapper">
+      <!-- Nod 1: Elnät / Bixia -->
+      <div class="flow-node active-node">
+        <svg class="anim-pulse" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M5 7h14M7 12h10M9 17h6"/>
+        </svg>
+        <div class="flow-node-title">Elnät & Bixia</div>
+        <div class="flow-node-val" id="flowGridSpot" style="color: var(--yellow);">-- kr/kWh</div>
+        <div class="flow-node-sub" id="flowGridCostNow">-- kr/h just nu</div>
+      </div>
+
+      <!-- Animerad ledning 1 -->
+      <div class="flow-connector">
+        <svg width="100%" height="24" viewBox="0 0 100 24" preserveAspectRatio="none">
+          <line x1="0" y1="12" x2="100" y2="12" stroke="#334155" stroke-width="3" />
+          <line id="flowLine1" class="flow-line-animated" x1="0" y1="12" x2="100" y2="12" stroke="#38bdf8" stroke-width="3" />
+        </svg>
+      </div>
+
+      <!-- Nod 2: Huset (Total effekt) -->
+      <div class="flow-node active-node">
+        <svg class="anim-wave" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <div class="flow-node-title">Huset Totalt</div>
+        <div class="flow-node-val" id="flowHouseWatts" style="color: var(--accent);">-- W</div>
+        <div class="flow-node-sub" id="flowHouseOther">Övrigt hushåll: ~-- W</div>
+      </div>
+
+      <!-- Animerad ledning 2 -->
+      <div class="flow-connector">
+        <svg width="100%" height="24" viewBox="0 0 100 24" preserveAspectRatio="none">
+          <line x1="0" y1="12" x2="100" y2="12" stroke="#334155" stroke-width="3" />
+          <line id="flowLine2" class="flow-line-animated" x1="0" y1="12" x2="100" y2="12" stroke="#22c55e" stroke-width="3" />
+        </svg>
+      </div>
+
+      <!-- Nod 3: Nibe 270 / Split -->
+      <div class="flow-node active-node">
+        <svg class="anim-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/>
+        </svg>
+        <div class="flow-node-title">Nibe 270 Split</div>
+        <div class="flow-node-val" id="flowNibeWatts" style="color: var(--green);">-- W</div>
+        <div class="flow-node-sub" id="flowNibeHz">Kompressor: -- Hz</div>
+      </div>
+    </div>
+  </div>
+
   <!-- Nyckeltal: 8 kort i ett jämnt 4x2-rutnät -->
   <div class="grid">
     <div class="card">
-      <div class="card-title" id="powerCardTitle">Effektuttag just nu</div>
+      <div class="card-title-row">
+        <span class="card-title" id="powerCardTitle">Effektuttag just nu</span>
+        <svg class="anim-pulse" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
       <div class="big-value" id="liveWattDisplay">-- W</div>
       <div class="phase-pills" id="phasePills" style="display:none;">
         <span class="pill" id="l1Pill">L1: -- W</span>
@@ -387,45 +620,139 @@
     </div>
 
     <div class="card">
-      <div class="card-title" id="costNowTitle">Kostnad just nu</div>
+      <div class="card-title-row">
+        <span class="card-title" id="costNowTitle">Kostnad just nu</span>
+        <svg class="anim-wave" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+      </div>
       <div class="big-value" id="liveCostPerHour" style="color: var(--green);">-- kr/h</div>
       <div class="sub-value" id="liveTickIndicator">Baserat på aktuellt timpris</div>
     </div>
 
     <div class="card">
-      <div class="card-title">Dagens förbrukning</div>
+      <div class="card-title-row">
+        <span class="card-title">Dagens förbrukning</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      </div>
       <div class="big-value" id="todayKwhDisplay" style="color: var(--accent);">0,00 kWh</div>
       <div class="sub-value" id="todayKwhSub">Väntar på HomeWizard P1...</div>
     </div>
 
     <div class="card">
-      <div class="card-title">Dagens kostnad</div>
+      <div class="card-title-row">
+        <span class="card-title">Dagens kostnad</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
       <div class="big-value" id="todayCostDisplay" style="color: var(--yellow);">0,00 kr</div>
       <div class="sub-value" id="todayCostSub">Ackumulerat inkl. elnät, skatt & moms</div>
     </div>
 
     <div class="card">
-      <div class="card-title">Spotpris just nu (exkl. moms)</div>
+      <div class="card-title-row">
+        <span class="card-title">Spotpris just nu (exkl. moms)</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
       <div class="big-value" id="currentSpot">-- öre</div>
       <div class="sub-value" id="currentHourLabel">Timme: --:--</div>
     </div>
 
     <div class="card">
-      <div class="card-title">Totalpris inkl. Ellevio & Skatt</div>
+      <div class="card-title-row">
+        <span class="card-title">Totalpris inkl. Ellevio & Skatt</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
       <div class="big-value" id="currentTotal">-- kr/kWh</div>
       <div class="sub-value" id="ngenicMiniStatus">Ngenic: Ej ansluten</div>
     </div>
 
     <div class="card">
-      <div class="card-title" id="monthCardTitle">Månaden hittills</div>
+      <div class="card-title-row">
+        <span class="card-title" id="monthCardTitle">Månaden hittills</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+      </div>
       <div class="big-value" id="monthTotalCostCard" style="color: var(--purple);">0,00 kr</div>
       <div class="sub-value" id="monthTotalSubCard">0,0 kWh • 0 sparade dagar</div>
     </div>
 
     <div class="card">
-      <div class="card-title">Dagens estimat (Väder & Pris)</div>
+      <div class="card-title-row">
+        <span class="card-title">Dagens estimat (Väder & Pris)</span>
+        <svg class="anim-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      </div>
       <div class="big-value" id="estDayCostCard" style="color: var(--accent);">-- kr</div>
       <div class="sub-value" id="estDaySubCard">Estimerat ~-- kWh idag (Donsö)</div>
+    </div>
+  </div>
+
+  <!-- NYTT KORT: NIBE 270 / SPLIT – DRIFTÖVERSIKT & ENERGI (SOM PÅ DIN BILD) -->
+  <div class="chart-container">
+    <div class="chart-header">
+      <div>
+        <div class="card-title" style="margin-bottom: 2px; font-size: 0.9rem; color: var(--text); text-transform: none; font-weight: 700;">
+          Nibe 270 / Split – Driftöversikt & Energi
+        </div>
+        <div class="sub-value" style="margin-top: 0;" id="nibeSourceSubtitle">
+          Förberedd för lokal RS-485 / M5Stack-modul (visar simulerad driftdata tills hårdvaran är inkopplad)
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="badge" id="nibeModeBadge">Förhandsgranskning</span>
+      </div>
+    </div>
+
+    <div class="nibe-grid">
+      <!-- 1. Kompressor -->
+      <div class="nibe-item">
+        <div class="nibe-item-label">Kompressor</div>
+        <svg class="anim-wave" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0 3.5-4 4-2"/>
+        </svg>
+        <div class="nibe-item-val" id="nibeCompHz">54,0 Hz</div>
+      </div>
+
+      <!-- 2. Gradminuter -->
+      <div class="nibe-item">
+        <div class="nibe-item-label">Gradminuter</div>
+        <svg class="anim-pulse" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+        </svg>
+        <div class="nibe-item-val" id="nibeDegreeMin">-365,0 DM</div>
+      </div>
+
+      <!-- 3. Elpatron -->
+      <div class="nibe-item">
+        <div class="nibe-item-label">Elpatron</div>
+        <svg id="nibeHeaterIcon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <div class="nibe-item-val" id="nibeHeaterKw">0,00 kW</div>
+      </div>
+
+      <!-- 4. Total Effekt -->
+      <div class="nibe-item">
+        <div class="nibe-item-label">Total Effekt</div>
+        <svg class="anim-pulse" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <div class="nibe-item-val" id="nibeTotalPower">950 W</div>
+      </div>
+
+      <!-- 5. Framledning / Retur -->
+      <div class="nibe-item">
+        <div class="nibe-item-label">Framledning / Retur</div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/>
+        </svg>
+        <div class="nibe-item-val" id="nibeFlowReturn">31,5° / 29,5°</div>
+      </div>
+
+      <!-- 6. Utedel / Fläkt (AMS 10) -->
+      <div class="nibe-item">
+        <div class="nibe-item-label">Utedel / Luftflöde</div>
+        <svg class="anim-spin" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/>
+        </svg>
+        <div class="nibe-item-val" id="nibeOutdoorAir">190 m³/h</div>
+      </div>
     </div>
   </div>
 
@@ -442,7 +769,10 @@
   <!-- Vädergraf Donsö / Vinga -->
   <div class="chart-container">
     <div class="chart-header">
-      <div class="card-title" style="margin-bottom: 0;">Utomhustemperatur (°C) & Vind (m/s) per timme – Donsö / Södra skärgården</div>
+      <div class="card-title" style="margin-bottom: 0; display:flex; align-items:center; gap:8px;">
+        <svg class="anim-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>
+        Utomhustemperatur (°C) & Vind (m/s) per timme – Donsö / Södra skärgården
+      </div>
       <div class="sub-value" id="weatherNowBadge" style="margin-top: 0; color: var(--text); font-weight: 600;">Laddar väderdata...</div>
     </div>
     <div class="chart-wrapper">
@@ -457,7 +787,6 @@
       <div class="sub-value" id="monthChartSummary" style="margin-top: 0; color: var(--yellow); font-weight: 700;">Totalt hittills: 0,00 kr (0,0 kWh)</div>
     </div>
 
-    <!-- Fördelning hittills i månaden -->
     <div class="month-breakdown-pills" id="monthBreakdownPills">
       <span class="pill"><span class="dot" style="background:#38bdf8;"></span>Elhandel (Bixia): <strong id="sumElhandel">0,00 kr</strong></span>
       <span class="pill"><span class="dot" style="background:#a855f7;"></span>Elnät (Ellevio): <strong id="sumElnat">0,00 kr</strong></span>
@@ -470,7 +799,6 @@
       <canvas id="monthChart"></canvas>
     </div>
 
-    <!-- Manuellt formulär -->
     <div class="month-controls">
       <label>
         1. Välj dag i månaden
@@ -677,12 +1005,6 @@
         </div>
       </div>
     </div>
-
-    <div class="info-box">
-      <strong>Felsökning vid "Fel vid synk" i Firebase:</strong><br/>
-      1. Gå till fliken <strong>Rules</strong> i din Firebase Realtime Database-konsol och se till att reglerna är satta till <code>".read": true, ".write": true</code> och klicka på <strong>Publish</strong>.<br/>
-      2. Se till att rutan <strong>Mappnamn</strong> ovan inte är tom (t.ex. <code>donso_energi</code>) så skriver webbsidan automatiskt över en ren JSON-struktur i databasen.
-    </div>
   </div>
 
   <script>
@@ -696,8 +1018,10 @@
     const historicalPriceCache = {};
 
     let liveWatts = 1400;
+    let liveNibeWatts = 950;
     let hwActive = false;
     let ngenicActive = false;
+    let nibeLiveConnected = false;
     let hwInterval = null;
     let lastFirebasePushTime = 0;
 
@@ -719,25 +1043,113 @@
         .replace(/\/+$/, '');
     }
 
+    // --- UPPDATERA ENERGIFLÖDET & NIBE-KORTET ---
+    function updateEnergyFlowAndNibe(totalHouseW, nibeLiveData = null) {
+      const currentHour = new Date().getHours();
+      const temp = hourlyTempArray[currentHour] !== undefined ? hourlyTempArray[currentHour] : 5.8;
+
+      let nibeW = 950;
+      let compHz = 54.0;
+      let degreeMin = -365.0;
+      let heaterKw = 0.0;
+      let flowTemp = 31.5;
+      let returnTemp = 29.5;
+      let airFlow = 190;
+
+      if (nibeLiveData && typeof nibeLiveData === 'object') {
+        nibeLiveConnected = true;
+        nibeW = Number(nibeLiveData.power_w) || 0;
+        compHz = Number(nibeLiveData.compressor_hz) || 0;
+        degreeMin = Number(nibeLiveData.degree_minutes) || 0;
+        heaterKw = Number(nibeLiveData.heater_kw) || 0;
+        flowTemp = Number(nibeLiveData.flow_temp) || 0;
+        returnTemp = Number(nibeLiveData.return_temp) || 0;
+        airFlow = Number(nibeLiveData.air_flow) || 0;
+
+        document.getElementById('nibeModeBadge').textContent = 'Live (RS-485)';
+        document.getElementById('nibeModeBadge').style.color = 'var(--green)';
+        document.getElementById('nibeSourceSubtitle').textContent = 'Realtidsdata från Nibe 270 / Split via M5Stack RS-485';
+      } else {
+        // Realistisk simulering baserad på utetemp och husets totala effekt tills M5Stack är monterad
+        const maxNibe = Math.max(0, totalHouseW - 320);
+        nibeW = Math.min(maxNibe, Math.round(650 + Math.max(0, 15 - temp) * 45));
+        compHz = nibeW > 150 ? Number((28 + (nibeW / 45)).toFixed(1)) : 0;
+        degreeMin = Number((-240 - Math.max(0, 12 - temp) * 18).toFixed(1));
+        heaterKw = nibeW > 2600 ? Number(((nibeW - 2400) / 1000).toFixed(2)) : 0.0;
+        flowTemp = Number((27 + Math.max(0, 15 - temp) * 0.55).toFixed(1));
+        returnTemp = Number((flowTemp - 2.1).toFixed(1));
+        airFlow = Math.round(180 + (compHz * 0.25));
+      }
+
+      liveNibeWatts = nibeW;
+      const otherWatts = Math.max(0, totalHouseW - nibeW);
+      const costPerHour = (totalHouseW / 1000) * currentTotalSekPerKwh;
+
+      // Uppdatera Energiflöde-panel
+      document.getElementById('flowGridSpot').textContent = `${currentTotalSekPerKwh.toFixed(2).replace('.', ',')} kr/kWh`;
+      document.getElementById('flowGridCostNow').textContent = `${costPerHour.toFixed(2).replace('.', ',')} kr/h just nu`;
+      document.getElementById('flowHouseWatts').textContent = `${totalHouseW.toLocaleString('sv-SE')} W`;
+      document.getElementById('flowHouseOther').textContent = `Övrigt hushåll: ~${otherWatts.toLocaleString('sv-SE')} W`;
+      document.getElementById('flowNibeWatts').textContent = `${nibeW.toLocaleString('sv-SE')} W`;
+      document.getElementById('flowNibeHz').textContent = `Kompressor: ${compHz.toFixed(1).replace('.', ',')} Hz`;
+
+      // Anpassa flödeshastighet och färg efter belastning
+      const line1 = document.getElementById('flowLine1');
+      const line2 = document.getElementById('flowLine2');
+      const speed1 = totalHouseW > 3500 ? '0.45s' : totalHouseW > 1500 ? '0.85s' : '1.4s';
+      const speed2 = nibeW > 2000 ? '0.45s' : nibeW > 400 ? '0.85s' : '1.8s';
+      line1.style.animationDuration = speed1;
+      line2.style.animationDuration = speed2;
+      line1.setAttribute('stroke', totalHouseW > 4000 ? '#eab308' : '#38bdf8');
+
+      // Uppdatera Nibe 3x2-kortet
+      document.getElementById('nibeCompHz').textContent = `${compHz.toFixed(1).replace('.', ',')} Hz`;
+      document.getElementById('nibeDegreeMin').textContent = `${degreeMin.toFixed(1).replace('.', ',')} DM`;
+      document.getElementById('nibeHeaterKw').textContent = `${heaterKw.toFixed(2).replace('.', ',')} kW`;
+      document.getElementById('nibeTotalPower').textContent = `${nibeW.toLocaleString('sv-SE')} W`;
+      document.getElementById('nibeFlowReturn').textContent = `${flowTemp.toFixed(1).replace('.', ',')}° / ${returnTemp.toFixed(1).replace('.', ',')}°`;
+      document.getElementById('nibeOutdoorAir').textContent = `${airFlow} m³/h`;
+
+      const heaterIcon = document.getElementById('nibeHeaterIcon');
+      if (heaterKw > 0) {
+        heaterIcon.setAttribute('stroke', '#ef4444');
+        heaterIcon.classList.add('anim-pulse');
+      } else {
+        heaterIcon.setAttribute('stroke', '#38bdf8');
+        heaterIcon.classList.remove('anim-pulse');
+      }
+    }
+
     // --- GOOGLE FIREBASE REALTIME DATABASE SYNC ---
-    function getFirebaseEndpoint() {
+    function getFirebaseBaseUrl() {
       const storedUrl = localStorage.getItem('elkollen_fb_url');
       const rawUrl = cleanFirebaseUrl(storedUrl !== null ? storedUrl : DEFAULT_FB_URL);
       const path = (localStorage.getItem('elkollen_fb_path') || 'donso_energi').trim().replace(/^\/+|\/+$/g, '') || 'donso_energi';
       if (!rawUrl) return null;
-      return `${rawUrl}/${path}/month_history.json`;
+      return `${rawUrl}/${path}`;
+    }
+
+    function getFirebaseEndpoint() {
+      const base = getFirebaseBaseUrl();
+      return base ? `${base}/month_history.json` : null;
     }
 
     async function syncFromFirebase(showAlert = false) {
-      const endpoint = getFirebaseEndpoint();
-      if (!endpoint) return;
+      const base = getFirebaseBaseUrl();
+      if (!base) return;
 
       try {
-        const res = await fetch(endpoint);
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} (${res.status === 401 || res.status === 403 ? 'Behörighet nekad – kontrollera Rules i Firebase' : 'Nätverksfel'})`);
+        const [histRes, nibeRes] = await Promise.all([
+          fetch(`${base}/month_history.json`),
+          fetch(`${base}/nibe_live.json`)
+        ]);
+
+        if (!histRes.ok) {
+          throw new Error(`HTTP ${histRes.status} (${histRes.status === 401 || histRes.status === 403 ? 'Behörighet nekad – kontrollera Rules i Firebase' : 'Nätverksfel'})`);
         }
-        const cloudData = await res.json();
+
+        const cloudData = await histRes.json();
+        const nibeCloudData = nibeRes.ok ? await nibeRes.json() : null;
 
         const localData = loadMonthHistory();
         const merged = { ...localData };
@@ -764,6 +1176,7 @@
           document.getElementById('todayKwhSub').textContent = 'Synkat från molnet';
         }
 
+        updateEnergyFlowAndNibe(liveWatts, nibeCloudData);
         await pushToFirebase(merged, true);
 
         document.getElementById('fbDot').className = 'status-dot';
@@ -809,7 +1222,7 @@
       }
     }
 
-    // --- KOSTNADSUPPDELNING (ELHANDEL, ELNÄT, ENERGISKATT, MOMS) ---
+    // --- KOSTNADSUPPDELNING ---
     function calculateCostBreakdown(kwh, totalCostIncVat) {
       if (!kwh || kwh <= 0 || !totalCostIncVat || totalCostIncVat <= 0) {
         return { elhandel: 0, elnat: 0, skatt: 0, moms: 0 };
@@ -839,7 +1252,6 @@
       };
     }
 
-    // --- AUTOMATISK BERÄKNING FÖR VALT DATUM ---
     async function getSpotPricesForDate(dateKey) {
       if (historicalPriceCache[dateKey]) {
         return historicalPriceCache[dateKey];
@@ -1045,7 +1457,7 @@
           elnatArr.push(0);
           skattArr.push(0);
           momsArr.push(0);
-          kwhLineArr.push(null); // null gör att gröna kWh-linjen inte faller ner till 0 på framtida dagar
+          kwhLineArr.push(null);
           totalValues.push(0);
         }
       }
@@ -1277,6 +1689,8 @@
         document.getElementById('liveTickIndicator').textContent =
           `Estimat kl. ${String(currentHour).padStart(2, '0')}:00–${String((currentHour + 1) % 24).padStart(2, '0')}:00`;
       }
+
+      updateEnergyFlowAndNibe(liveWatts);
     }
 
     // --- DAGENS ACKUMULERADE DATA ---
