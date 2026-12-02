@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elkollen SE3 – Priser, Väder Donsö & Nibe Realtid</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%2338bdf8' opacity='0.18'/%3E%3Cpolygon points='35 12 18 35 31 35 28 52 46 28 33 28 35 12' fill='%23eab308' stroke='%2338bdf8' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -909,16 +910,21 @@
     </div>
   </div>
 
-  <!-- SPOTPRISET ÖVER TID I SE3 (FLERÅRSJÄMFÖRELSE 2024–2026 MED MÅNADSPROGNOS) -->
+  <!-- SPOTPRISET ÖVER TID I SE3 (VALBAR TVÅÅRSJÄMFÖRELSE 2023–2026) -->
   <div class="chart-container">
     <div class="chart-header">
       <div>
-        <div class="card-title" style="margin-bottom: 2px; font-size: 0.9rem; color: var(--text); text-transform: none; font-weight: 700;">
-          Spotpriset över tid i SE3 (2024 – 2026)
+        <div class="card-title" style="margin-bottom: 2px; font-size: 0.9rem; color: var(--text); text-transform: none; font-weight: 700;" id="spotHistoryTitle">
+          Spotpriset över tid i SE3 (Jämför två år)
         </div>
-        <div class="sub-value" style="margin-top: 0;">Genomsnittligt spotpris per månad i öre/kWh (exkl. moms) & innevarande månads prognos</div>
+        <div class="sub-value" style="margin-top: 0;">Genomsnittligt spotpris per månad i öre/kWh (exkl. moms) • Historik 2011–2026 (Nord Pool / SE3)</div>
       </div>
-      <span class="badge" id="spotHistoryStatusBadge">Laddar historik...</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <select id="spotCompareYearA" style="width:auto; min-width:95px; padding:5px 10px; font-weight:700; color:var(--accent);" title="Primärt år (blå kurva)"></select>
+        <span style="color:var(--muted); font-size:0.82rem; font-weight:600;">vs</span>
+        <select id="spotCompareYearB" style="width:auto; min-width:95px; padding:5px 10px; font-weight:700; color:#ef4444;" title="Jämförelseår (röd kurva)"></select>
+        <span class="badge" id="spotHistoryStatusBadge">Laddar...</span>
+      </div>
     </div>
 
     <div class="forecast-banner" id="spotMonthForecastBox">
@@ -1403,65 +1409,149 @@
       renderNuclearPlants();
     };
 
-    // --- FLERÅRSJÄMFÖRELSE SPOTPRISER SE3 (2024 - 2026) ---
-    const SE3_MONTHLY_HISTORICAL_ORE = {
+    // --- TVÅÅRSJÄMFÖRELSE SPOTPRISER SE3 (2011 - 2026, VALBARA ÅR) ---
+    // Källa: Nord Pool / Svenska kraftnät månadsmedelvärden SE3 (öre/kWh exkl. moms).
+    // Jan-Okt 2011 avser Sverige gemensamt prisområde före elområdesindelningen 1 nov 2011.
+    const SE3_BASE_MONTHLY_ORE = {
+      '2011': [63.8, 59.4, 56.1, 49.8, 48.2, 45.6, 38.9, 41.2, 36.5, 34.8, 41.9, 35.4],
+      '2012': [36.2, 45.1, 29.8, 28.4, 24.9, 21.5, 14.8, 22.6, 26.4, 31.8, 33.5, 42.1],
+      '2013': [37.8, 36.4, 39.2, 38.5, 33.1, 31.4, 30.8, 33.9, 36.2, 34.5, 32.8, 30.1],
+      '2014': [30.4, 27.9, 24.8, 24.2, 24.6, 25.8, 26.9, 29.8, 31.5, 28.9, 29.4, 30.2],
+      '2015': [28.6, 26.8, 24.1, 23.5, 20.4, 15.2, 11.4, 14.8, 17.9, 21.6, 22.8, 19.5],
+      '2016': [31.2, 23.4, 22.8, 22.1, 23.9, 27.6, 25.4, 26.8, 27.5, 31.9, 36.4, 32.1],
+      '2017': [31.8, 31.2, 28.9, 28.4, 27.6, 25.9, 27.8, 30.4, 32.6, 30.1, 31.5, 32.9],
+      '2018': [34.2, 41.5, 45.8, 40.2, 36.9, 46.8, 53.4, 56.9, 51.2, 46.5, 51.8, 54.6],
+      '2019': [55.4, 47.2, 41.8, 40.9, 37.6, 28.4, 35.8, 38.9, 36.4, 38.2, 43.1, 38.6],
+      '2020': [26.4, 17.8, 13.5, 9.8, 11.2, 18.6, 9.4, 28.5, 31.2, 23.8, 22.4, 33.6],
+      '2021': [53.8, 59.2, 43.6, 41.8, 47.9, 44.2, 58.6, 69.4, 94.8, 68.5, 86.2, 184.5],
+      '2022': [110.4, 81.2, 129.6, 93.8, 102.4, 126.8, 86.5, 223.4, 231.8, 82.6, 134.2, 268.9],
+      '2023': [92.4, 86.1, 79.5, 68.2, 43.1, 56.8, 38.9, 44.2, 31.5, 48.7, 84.3, 89.6],
       '2024': [79.8, 50.1, 59.3, 55.9, 23.6, 27.1, 20.5, 8.4, 16.4, 22.8, 66.8, 58.1],
       '2025': [63.2, 77.4, 50.6, 37.5, 42.9, 22.4, 37.1, 48.5, 52.1, 62.6, 69.9, 51.3],
       '2026': [108.4, 110.2, 58.1, 56.2, 77.1, 77.9, 53.2, 66.4, 87.5, 81.6, 186.98, null]
     };
 
-    async function renderSpotHistoryComparison() {
+    let selectedSpotYearA = new Date().getFullYear();
+    let selectedSpotYearB = 2011;
+
+    function populateSpotCompareDropdowns() {
+      const selA = document.getElementById('spotCompareYearA');
+      const selB = document.getElementById('spotCompareYearB');
+      if (!selA || !selB) return;
+
+      const curYear = new Date().getFullYear();
+      const years = [];
+      for (let y = curYear; y >= 2011; y--) {
+        years.push(y);
+      }
+
+      selA.innerHTML = years.map(y => `<option value="${y}" ${y === selectedSpotYearA ? 'selected' : ''}>${y}</option>`).join('');
+      selB.innerHTML = years.map(y => `<option value="${y}" ${y === selectedSpotYearB ? 'selected' : ''}>${y}</option>`).join('');
+    }
+
+    async function getMonthlySpotSeriesForYear(year) {
+      const yStr = String(year);
+      const cacheKey = `elkollen_se3_monthly_${yStr}`;
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      const base = SE3_BASE_MONTHLY_ORE[yStr] ? [...SE3_BASE_MONTHLY_ORE[yStr]] : new Array(12).fill(null);
+
+      if (Array.isArray(cached) && cached.length === 12) {
+        for (let i = 0; i < 12; i++) {
+          if (cached[i] !== null && cached[i] !== undefined) base[i] = cached[i];
+        }
+      }
+
       const now = new Date();
       const curYear = now.getFullYear();
       const curMonthIdx = now.getMonth();
       const curDay = now.getDate();
-      const monthLabels = ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'];
 
-      const data2024 = [...SE3_MONTHLY_HISTORICAL_ORE['2024']];
-      const data2025 = [...SE3_MONTHLY_HISTORICAL_ORE['2025']];
-      const data2026 = [...SE3_MONTHLY_HISTORICAL_ORE['2026']];
-
-      // Försök hämta färskt månadsmedelvärde för innevarande månad från elprisetjustnu.se
-      const sampleDays = [];
-      for (let d = 1; d <= Math.min(curDay, 28); d += Math.max(1, Math.floor(curDay / 6))) {
-        sampleDays.push(d);
-      }
-      if (!sampleDays.includes(curDay)) sampleDays.push(curDay);
-
-      let fetchedSum = 0;
-      let fetchedCount = 0;
-      for (const d of sampleDays) {
-        const dk = `${curYear}-${String(curMonthIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const hourly = await getSpotPricesForDate(dk);
-        if (hourly && hourly.length) {
-          const dayAvg = hourly.reduce((a, b) => a + b, 0) / hourly.length;
-          fetchedSum += dayAvg;
-          fetchedCount++;
+      // Hämta färska stickprov från elprisetjustnu.se för avslutade/pågående månader som saknas eller är innevarande månad
+      let updatedCache = false;
+      for (let mIdx = 0; mIdx < 12; mIdx++) {
+        if (year === curYear && mIdx > curMonthIdx) {
+          base[mIdx] = null;
+          continue;
+        }
+        const isCurrentMonth = (year === curYear && mIdx === curMonthIdx);
+        if (year >= 2023 && (base[mIdx] === null || isCurrentMonth)) {
+          const maxDay = isCurrentMonth ? curDay : 28;
+          const sampleDays = [1, Math.max(1, Math.floor(maxDay / 2)), maxDay];
+          const uniqueDays = [...new Set(sampleDays)];
+          let sum = 0;
+          let count = 0;
+          for (const d of uniqueDays) {
+            const dk = `${yStr}-${String(mIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const hourly = await getSpotPricesForDate(dk);
+            if (hourly && hourly.length) {
+              sum += hourly.reduce((a, b) => a + b, 0) / hourly.length;
+              count++;
+            }
+          }
+          if (count > 0) {
+            base[mIdx] = Number((sum / count).toFixed(2));
+            updatedCache = true;
+          }
         }
       }
 
-      if (curYear === 2026 && fetchedCount > 0) {
-        data2026[curMonthIdx] = Number((fetchedSum / fetchedCount).toFixed(2));
+      if (updatedCache) {
+        localStorage.setItem(cacheKey, JSON.stringify(base));
       }
+      return base;
+    }
 
-      const curMonthName = monthLabels[curMonthIdx].toLowerCase();
-      const currentVal = curYear === 2026 ? data2026[curMonthIdx] : null;
-      const lastYearVal = data2025[curMonthIdx];
-      const forecastBox = document.getElementById('spotMonthForecastBox');
+    async function renderSpotHistoryComparison() {
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonthIdx = now.getMonth();
+      const monthLabels = ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'];
+
       const statusBadge = document.getElementById('spotHistoryStatusBadge');
+      const forecastBox = document.getElementById('spotMonthForecastBox');
+      statusBadge.textContent = 'Hämtar...';
 
-      if (currentVal !== null && lastYearVal) {
-        const diffPct = Math.round(((currentVal - lastYearVal) / lastYearVal) * 100);
+      const [seriesA, seriesB] = await Promise.all([
+        getMonthlySpotSeriesForYear(selectedSpotYearA),
+        getMonthlySpotSeriesForYear(selectedSpotYearB)
+      ]);
+
+      document.getElementById('spotHistoryTitle').textContent =
+        `Spotpriset över tid i SE3 (${selectedSpotYearA} vs ${selectedSpotYearB})`;
+
+      const refMonthIdx = (selectedSpotYearA === curYear || selectedSpotYearB === curYear) ? curMonthIdx : 11;
+      const refMonthName = monthLabels[refMonthIdx].toLowerCase();
+      const valA = seriesA[refMonthIdx];
+      const valB = seriesB[refMonthIdx];
+
+      const validA = seriesA.filter(v => v !== null);
+      const validB = seriesB.filter(v => v !== null);
+      const avgYearA = validA.length ? (validA.reduce((a, b) => a + b, 0) / validA.length) : null;
+      const avgYearB = validB.length ? (validB.reduce((a, b) => a + b, 0) / validB.length) : null;
+
+      if (valA !== null && valB !== null && valB > 0) {
+        const diffPct = Math.round(((valA - valB) / valB) * 100);
         const diffColor = diffPct > 0 ? 'var(--red)' : 'var(--green)';
         const diffSign = diffPct > 0 ? '+' : '';
+        const labelPrefix = (selectedSpotYearA === curYear && refMonthIdx === curMonthIdx) ? `Prognos för ${refMonthName} ${selectedSpotYearA}` : `Snitt för ${refMonthName} ${selectedSpotYearA}`;
+
         forecastBox.innerHTML =
-          `<div style="font-weight:700; font-size:0.95rem; color:var(--text);">Prognos för ${curMonthName}: <span style="color:var(--accent);">${currentVal.toFixed(2).replace('.', ',')} öre/kWh</span></div>` +
-          `<div style="color:var(--muted); margin-top:2px;">Genomsnittligt spotpris hittills under ${curMonthName}. <strong style="color:${diffColor};">${diffSign}${diffPct} %</strong> jämfört med ${curMonthName} 2025 (${lastYearVal.toFixed(2).replace('.', ',')} öre/kWh).</div>`;
-        statusBadge.textContent = 'SE3 • Uppdaterad';
+          `<div style="font-weight:700; font-size:0.95rem; color:var(--text);">${labelPrefix}: <span style="color:var(--accent);">${valA.toFixed(2).replace('.', ',')} öre/kWh</span></div>` +
+          `<div style="color:var(--muted); margin-top:2px;">` +
+          `<strong style="color:${diffColor};">${diffSign}${diffPct} %</strong> jämfört med ${refMonthName} ${selectedSpotYearB} (${valB.toFixed(2).replace('.', ',')} öre/kWh). ` +
+          `${avgYearA && avgYearB ? `Årssnitt: <strong>${selectedSpotYearA}:</strong> ${avgYearA.toFixed(1).replace('.', ',')} öre • <strong>${selectedSpotYearB}:</strong> ${avgYearB.toFixed(1).replace('.', ',')} öre.` : ''}` +
+          `</div>`;
+      } else {
+        forecastBox.innerHTML = `<div style="color:var(--muted);">Jämför månadssnitt i SE3 mellan <strong>${selectedSpotYearA}</strong> och <strong>${selectedSpotYearB}</strong>.</div>`;
       }
+
+      statusBadge.textContent = `${selectedSpotYearA} vs ${selectedSpotYearB}`;
 
       const ctx = document.getElementById('spotHistoryChart').getContext('2d');
       if (spotHistoryChartInstance) spotHistoryChartInstance.destroy();
+
+      const isACurrentYear = selectedSpotYearA === curYear;
+      const isBCurrentYear = selectedSpotYearB === curYear;
 
       spotHistoryChartInstance = new Chart(ctx, {
         type: 'line',
@@ -1469,35 +1559,31 @@
           labels: monthLabels,
           datasets: [
             {
-              label: '2024',
-              data: data2024,
-              borderColor: '#22c55e',
-              backgroundColor: '#22c55e',
-              borderWidth: 2.2,
-              pointRadius: 3.5,
-              tension: 0.35
-            },
-            {
-              label: '2025',
-              data: data2025,
-              borderColor: '#ef4444',
-              backgroundColor: '#ef4444',
-              borderWidth: 2.2,
-              pointRadius: 3.5,
-              tension: 0.35
-            },
-            {
-              label: '2026 (med prognos)',
-              data: data2026,
+              label: `${selectedSpotYearA}${isACurrentYear ? ' (med prognos)' : ''}`,
+              data: seriesA,
               borderColor: '#38bdf8',
               backgroundColor: '#38bdf8',
               borderWidth: 3.2,
-              pointRadius: (ctx) => ctx.dataIndex === curMonthIdx ? 6 : 4,
-              pointBackgroundColor: (ctx) => ctx.dataIndex === curMonthIdx ? '#0f172a' : '#38bdf8',
-              pointBorderWidth: (ctx) => ctx.dataIndex === curMonthIdx ? 3 : 1,
+              pointRadius: (ctx) => (isACurrentYear && ctx.dataIndex === curMonthIdx) ? 6 : 4,
+              pointBackgroundColor: (ctx) => (isACurrentYear && ctx.dataIndex === curMonthIdx) ? '#0f172a' : '#38bdf8',
+              pointBorderWidth: (ctx) => (isACurrentYear && ctx.dataIndex === curMonthIdx) ? 3 : 1.5,
               tension: 0.35,
               segment: {
-                borderDash: (ctx) => ctx.p1DataIndex === curMonthIdx ? [6, 5] : undefined
+                borderDash: (ctx) => (isACurrentYear && ctx.p1DataIndex === curMonthIdx) ? [6, 5] : undefined
+              }
+            },
+            {
+              label: `${selectedSpotYearB}${isBCurrentYear ? ' (med prognos)' : ''}`,
+              data: seriesB,
+              borderColor: '#ef4444',
+              backgroundColor: '#ef4444',
+              borderWidth: 2.5,
+              pointRadius: (ctx) => (isBCurrentYear && ctx.dataIndex === curMonthIdx) ? 6 : 4,
+              pointBackgroundColor: (ctx) => (isBCurrentYear && ctx.dataIndex === curMonthIdx) ? '#0f172a' : '#ef4444',
+              pointBorderWidth: (ctx) => (isBCurrentYear && ctx.dataIndex === curMonthIdx) ? 3 : 1.5,
+              tension: 0.35,
+              segment: {
+                borderDash: (ctx) => (isBCurrentYear && ctx.p1DataIndex === curMonthIdx) ? [6, 5] : undefined
               }
             }
           ]
@@ -3137,6 +3223,16 @@
       document.getElementById('ngenicDataBox').textContent = 'Visar innetemperatur och börvärde när den är ansluten.';
       document.getElementById('ngenicMiniStatus').textContent = 'Ngenic: Ej ansluten';
       updateCalculator();
+    });
+
+    populateSpotCompareDropdowns();
+    document.getElementById('spotCompareYearA').addEventListener('change', (e) => {
+      selectedSpotYearA = Number(e.target.value);
+      renderSpotHistoryComparison();
+    });
+    document.getElementById('spotCompareYearB').addEventListener('change', (e) => {
+      selectedSpotYearB = Number(e.target.value);
+      renderSpotHistoryComparison();
     });
 
     populateMonthYearDropdown();
