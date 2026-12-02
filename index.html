@@ -232,7 +232,7 @@
       line-height: 1.4;
     }
 
-    /* --- NIBE DRIFTÖVERSIKT (3x2 RUTNÄT SOM PÅ BILDEN) --- */
+    /* --- NIBE DRIFTÖVERSIKT (3x2 RUTNÄT) --- */
     .nibe-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -337,6 +337,160 @@
       border-radius: 50%;
       display: inline-block;
       margin-right: 8px;
+    }
+
+    /* --- KÄRNKRAFTS-STATUS UNDER ELMIXEN --- */
+    .nuclear-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .nuclear-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .nuclear-section-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nuclear-plants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .nuclear-plants-grid { grid-template-columns: 1fr; }
+    }
+
+    .plant-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .plant-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+
+    .plant-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .plant-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .reactors-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .reactor-pill {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .reactor-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .reactor-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lamp {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lamp.online {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .lamp.offline {
+      background: var(--red);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+    }
+
+    .reactor-code {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .reactor-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .reactor-meta.offline-text {
+      color: #fca5a5;
+    }
+
+    .reactor-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .reactor-modal {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 380px;
+      color: var(--text);
     }
 
     .slider-box {
@@ -500,19 +654,14 @@
       min-width: 145px;
     }
 
-    .info-box {
+    .forecast-banner {
       background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 10px;
-      padding: 14px;
-      margin-top: 16px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .info-box strong {
-      color: var(--text);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
     }
 
     a.ext-link {
@@ -683,7 +832,7 @@
     </div>
   </div>
 
-  <!-- NYTT KORT: NIBE 270 / SPLIT – DRIFTÖVERSIKT & ENERGI (SOM PÅ DIN BILD) -->
+  <!-- NIBE 270 / SPLIT – DRIFTÖVERSIKT & ENERGI -->
   <div class="chart-container">
     <div class="chart-header">
       <div>
@@ -700,7 +849,6 @@
     </div>
 
     <div class="nibe-grid">
-      <!-- 1. Kompressor -->
       <div class="nibe-item">
         <div class="nibe-item-label">Kompressor</div>
         <svg class="anim-wave" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -709,7 +857,6 @@
         <div class="nibe-item-val" id="nibeCompHz">54,0 Hz</div>
       </div>
 
-      <!-- 2. Gradminuter -->
       <div class="nibe-item">
         <div class="nibe-item-label">Gradminuter</div>
         <svg class="anim-pulse" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -718,7 +865,6 @@
         <div class="nibe-item-val" id="nibeDegreeMin">-365,0 DM</div>
       </div>
 
-      <!-- 3. Elpatron -->
       <div class="nibe-item">
         <div class="nibe-item-label">Elpatron</div>
         <svg id="nibeHeaterIcon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -727,7 +873,6 @@
         <div class="nibe-item-val" id="nibeHeaterKw">0,00 kW</div>
       </div>
 
-      <!-- 4. Total Effekt -->
       <div class="nibe-item">
         <div class="nibe-item-label">Total Effekt</div>
         <svg class="anim-pulse" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -736,7 +881,6 @@
         <div class="nibe-item-val" id="nibeTotalPower">950 W</div>
       </div>
 
-      <!-- 5. Framledning / Retur -->
       <div class="nibe-item">
         <div class="nibe-item-label">Framledning / Retur</div>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -745,7 +889,6 @@
         <div class="nibe-item-val" id="nibeFlowReturn">31,5° / 29,5°</div>
       </div>
 
-      <!-- 6. Utedel / Fläkt (AMS 10) -->
       <div class="nibe-item">
         <div class="nibe-item-label">Utedel / Luftflöde</div>
         <svg class="anim-spin" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -766,6 +909,27 @@
     </div>
   </div>
 
+  <!-- SPOTPRISET ÖVER TID I SE3 (FLERÅRSJÄMFÖRELSE 2024–2026 MED MÅNADSPROGNOS) -->
+  <div class="chart-container">
+    <div class="chart-header">
+      <div>
+        <div class="card-title" style="margin-bottom: 2px; font-size: 0.9rem; color: var(--text); text-transform: none; font-weight: 700;">
+          Spotpriset över tid i SE3 (2024 – 2026)
+        </div>
+        <div class="sub-value" style="margin-top: 0;">Genomsnittligt spotpris per månad i öre/kWh (exkl. moms) & innevarande månads prognos</div>
+      </div>
+      <span class="badge" id="spotHistoryStatusBadge">Laddar historik...</span>
+    </div>
+
+    <div class="forecast-banner" id="spotMonthForecastBox">
+      Beräknar månadsprognos för SE3...
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="spotHistoryChart"></canvas>
+    </div>
+  </div>
+
   <!-- Vädergraf Donsö / Vinga -->
   <div class="chart-container">
     <div class="chart-header">
@@ -780,11 +944,11 @@
     </div>
   </div>
 
-  <!-- Månadsöversikt dag-för-dag med uppdelning på Elhandel, Elnät, Energiskatt, Moms + Grön linje för kWh -->
+  <!-- Månadsöversikt dag-för-dag MED VALBAR MÅNAD & ÅR -->
   <div class="chart-container">
     <div class="chart-header">
       <div class="card-title" style="margin-bottom: 0;" id="monthChartHeading">Månadens elkostnad dag-för-dag & Förbrukning (kWh)</div>
-      <div class="sub-value" id="monthChartSummary" style="margin-top: 0; color: var(--yellow); font-weight: 700;">Totalt hittills: 0,00 kr (0,0 kWh)</div>
+      <div class="sub-value" id="monthChartSummary" style="margin-top: 0; color: var(--yellow); font-weight: 700;">Totalt: 0,00 kr (0,0 kWh)</div>
     </div>
 
     <div class="month-breakdown-pills" id="monthBreakdownPills">
@@ -800,16 +964,20 @@
     </div>
 
     <div class="month-controls">
-      <label>
-        1. Välj dag i månaden
+      <label style="min-width: 155px;">
+        1. Välj månad & år
+        <select id="manualMonthYearSelect"></select>
+      </label>
+      <label style="min-width: 125px;">
+        2. Välj dag
         <select id="manualDaySelect"></select>
       </label>
       <label>
-        2. Förbrukning den dagen (kWh)
+        3. Förbrukning (kWh)
         <input type="number" id="manualDayKwh" placeholder="t.ex. 32.5" step="0.1" />
       </label>
       <label>
-        3. Kostnad den dagen (kr inkl. allt – beräknas auto)
+        4. Kostnad (kr inkl. allt – auto)
         <input type="number" id="manualDayCost" placeholder="Fylls i automatiskt..." step="0.01" />
       </label>
       <button class="btn" id="saveManualDayBtn" type="button">Spara dag</button>
@@ -817,12 +985,39 @@
       <button class="btn btn-secondary" id="syncNowBtn" type="button" title="Hämta senaste från molnet nu">🔄 Synka</button>
     </div>
     <div class="sub-value" id="manualDayCalcHint" style="margin-top: 8px; color: var(--accent);">
-      Välj ett datum och knappa in kWh så hämtas just det dygnets spotpris i SE3 automatiskt och räknar ut fördelningen mellan elhandel, elnät, skatt och moms.
+      Välj valfri månad och dag och knappa in kWh så hämtas just det dygnets historiska spotpris i SE3 automatiskt och räknar ut fördelningen mellan elhandel, elnät, skatt och moms.
     </div>
     <div class="sub-value" id="monthFeedback" style="margin-top: 4px;"></div>
   </div>
 
-  <!-- Kontrollrummet & Väderbaserad Simulator -->
+  <!-- Årsöversikt – Förbrukning & Elkostnad med årsväljare -->
+  <div class="chart-container">
+    <div class="chart-header">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="card-title" style="margin-bottom: 0;" id="yearChartHeading">Årsöversikt – Elkostnad & Förbrukning</div>
+        <select id="yearOverviewSelect" style="width: auto; min-width: 110px; padding: 5px 10px; font-weight: 700; color: var(--accent);"></select>
+      </div>
+      <div class="sub-value" id="yearChartSummary" style="margin-top: 0; color: var(--yellow); font-weight: 700;">Totalt år: 0,00 kr (0,0 kWh)</div>
+    </div>
+
+    <div class="month-breakdown-pills" id="yearBreakdownPills">
+      <span class="pill"><span class="dot" style="background:#38bdf8;"></span>Elhandel (Bixia): <strong id="yearSumElhandel">0,00 kr</strong></span>
+      <span class="pill"><span class="dot" style="background:#a855f7;"></span>Elnät (Ellevio): <strong id="yearSumElnat">0,00 kr</strong></span>
+      <span class="pill"><span class="dot" style="background:#eab308;"></span>Energiskatt: <strong id="yearSumSkatt">0,00 kr</strong></span>
+      <span class="pill"><span class="dot" style="background:#64748b;"></span>Moms (25%): <strong id="yearSumMoms">0,00 kr</strong></span>
+      <span class="pill"><span class="dot" style="background:#22c55e;"></span>Årsförbrukning: <strong id="yearSumKwhPill">0,0 kWh</strong></span>
+      <span class="pill"><span class="dot" style="background:#f59e0b;"></span>Snitt/månad: <strong id="yearAvgMonthPill">0 kr • 0 kWh</strong></span>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="yearChart"></canvas>
+    </div>
+    <div class="sub-value" style="margin-top: 8px;">
+      Klicka på en månad i årsstaplarna för att hoppa direkt till den månadens dag-för-dag-vy ovan.
+    </div>
+  </div>
+
+  <!-- Kontrollrummet (inkl. Svenska Kärnkraftverk) & Väderbaserad Simulator -->
   <div class="two-col">
     <div class="card">
       <div class="card-title">Kontrollrummet – Kraftläget i Sverige (SE1–SE4)</div>
@@ -852,6 +1047,15 @@
           <span><span class="dot" style="background:#f59e0b;"></span>Kraftvärme</span>
           <strong>~8 %</strong>
         </div>
+      </div>
+
+      <!-- SVENSKA KÄRNKRAFTVERK & REAKTORSTATUS -->
+      <div class="nuclear-section">
+        <div class="nuclear-section-header">
+          <span class="nuclear-section-title">☢️ Svenska Kärnkraftverk & Reaktorer</span>
+          <span style="font-size:0.72rem; color:var(--muted);" id="nuclearTotalSummary">6/6 i drift</span>
+        </div>
+        <div class="nuclear-plants-grid" id="nuclearPlantsGrid"></div>
       </div>
 
       <div class="sub-value" style="margin-top: 14px;">
@@ -1007,6 +1211,39 @@
     </div>
   </div>
 
+  <!-- Modal för att uppdatera reaktorstatus / anledning / planerad återstart -->
+  <div class="reactor-modal-backdrop" id="reactorModalBackdrop" onclick="if(event.target===this) closeReactorModal()">
+    <div class="reactor-modal">
+      <div style="font-weight:700; font-size:1rem; margin-bottom:4px;" id="modalReactorTitle">Uppdatera reaktor</div>
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">Ändra driftstatus, anledning till stopp eller planerad återstart.</div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <label style="font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
+          Status
+          <select id="modalReactorStatus">
+            <option value="online">🟢 I bruk (Grön lampa)</option>
+            <option value="offline">🔴 Avstängd (Röd lampa)</option>
+          </select>
+        </label>
+
+        <label style="font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
+          Anledning (vid stopp / begränsad drift)
+          <input type="text" id="modalReactorReason" placeholder="t.ex. Årligt underhåll / Bränslebyte" />
+        </label>
+
+        <label style="font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:4px;">
+          Planerad återstart
+          <input type="text" id="modalReactorRestart" placeholder="t.ex. 2026-12-12 eller Okänt" />
+        </label>
+
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+          <button type="button" class="btn btn-secondary" onclick="closeReactorModal()">Avbryt</button>
+          <button type="button" class="btn" style="background:var(--green); color:#052e16;" onclick="saveReactorModal()">Spara</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_FB_URL = 'https://elkollen-donso-default-rtdb.europe-west1.firebasedatabase.app';
 
@@ -1026,9 +1263,18 @@
     let lastFirebasePushTime = 0;
 
     let priceChartInstance = null;
+    let spotHistoryChartInstance = null;
     let weatherChartInstance = null;
     let monthChartInstance = null;
+    let yearChartInstance = null;
     let lastKnownHour = new Date().getHours();
+    let selectedOverviewYear = new Date().getFullYear();
+
+    // Vald månad i månadsvyn (YYYY-MM)
+    let selectedMonthYearKey = (() => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    })();
 
     function getTodayKey() {
       const now = new Date();
@@ -1041,6 +1287,249 @@
         .replace(/:null$/i, '')
         .replace(/\.json$/i, '')
         .replace(/\/+$/, '');
+    }
+
+    // --- SVENSKA KÄRNKRAFTVERK & REAKTORSTATUS ---
+    const DEFAULT_NUCLEAR_PLANTS = [
+      {
+        id: 'forsmark',
+        name: 'Forsmark',
+        reactors: [
+          { id: 'F1', name: 'Forsmark 1', mw: 988, online: true, reason: '', restart: '' },
+          { id: 'F2', name: 'Forsmark 2', mw: 1121, online: true, reason: '', restart: '' },
+          { id: 'F3', name: 'Forsmark 3', mw: 1172, online: true, reason: '', restart: '' }
+        ]
+      },
+      {
+        id: 'ringhals',
+        name: 'Ringhals',
+        reactors: [
+          { id: 'R3', name: 'Ringhals 3', mw: 1072, online: true, reason: '', restart: '' },
+          { id: 'R4', name: 'Ringhals 4', mw: 1130, online: true, reason: '', restart: '' }
+        ]
+      },
+      {
+        id: 'oskarshamn',
+        name: 'Oskarshamn',
+        reactors: [
+          { id: 'O3', name: 'Oskarshamn 3', mw: 1400, online: true, reason: '', restart: '' }
+        ]
+      }
+    ];
+
+    let nuclearPlantsData = JSON.parse(localStorage.getItem('elpriskollen_nuclear_v1') || 'null') || DEFAULT_NUCLEAR_PLANTS;
+    let editingReactorRef = null;
+
+    const REACTOR_TOWER_SVG = `
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 21h12" />
+        <path d="M7.5 21C8.8 16 9 11 8.5 7h7c-.5 4-.3 9 1 14" />
+        <path d="M10 4.5c.8-1.2 2.2-1.2 3 0s2.2 1.2 3 0" stroke="#94a3b8" />
+      </svg>
+    `;
+
+    function renderNuclearPlants() {
+      const grid = document.getElementById('nuclearPlantsGrid');
+      if (!grid) return;
+
+      let activeCount = 0;
+      let totalCount = 0;
+
+      grid.innerHTML = nuclearPlantsData.map((plant, pIdx) => {
+        const onlineInPlant = plant.reactors.filter(r => r.online).length;
+        totalCount += plant.reactors.length;
+        activeCount += onlineInPlant;
+
+        const reactorsHtml = plant.reactors.map((r, rIdx) => {
+          const statusText = r.online
+            ? `I bruk • ${r.mw} MW`
+            : `${r.reason || 'Underhåll'}${r.restart ? ` • Åter: ${r.restart}` : ''}`;
+
+          return `
+            <div class="reactor-pill" onclick="openReactorModal(${pIdx}, ${rIdx})" title="Klicka för att redigera status">
+              <div class="reactor-left">
+                <span class="lamp ${r.online ? 'online' : 'offline'}"></span>
+                <div>
+                  <div class="reactor-code">${r.name}</div>
+                  <div class="reactor-meta ${r.online ? '' : 'offline-text'}">${statusText}</div>
+                </div>
+              </div>
+              <span style="font-size:0.72rem; color:#64748b;">✎</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="plant-card">
+            <div class="plant-icon-wrap">${REACTOR_TOWER_SVG}</div>
+            <div class="plant-name">${plant.name}</div>
+            <div class="plant-sub">${plant.reactors.length} ${plant.reactors.length === 1 ? 'kärna' : 'kärnor'} (${onlineInPlant}/${plant.reactors.length})</div>
+            <div class="reactors-list">${reactorsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      const summaryEl = document.getElementById('nuclearTotalSummary');
+      if (summaryEl) {
+        summaryEl.textContent = `${activeCount}/${totalCount} reaktorer i bruk`;
+      }
+    }
+
+    window.openReactorModal = function(pIdx, rIdx) {
+      editingReactorRef = { pIdx, rIdx };
+      const r = nuclearPlantsData[pIdx].reactors[rIdx];
+      document.getElementById('modalReactorTitle').textContent = r.name;
+      document.getElementById('modalReactorStatus').value = r.online ? 'online' : 'offline';
+      document.getElementById('modalReactorReason').value = r.reason || '';
+      document.getElementById('modalReactorRestart').value = r.restart || '';
+      document.getElementById('reactorModalBackdrop').style.display = 'flex';
+    };
+
+    window.closeReactorModal = function() {
+      document.getElementById('reactorModalBackdrop').style.display = 'none';
+      editingReactorRef = null;
+    };
+
+    window.saveReactorModal = function() {
+      if (!editingReactorRef) return;
+      const { pIdx, rIdx } = editingReactorRef;
+      const r = nuclearPlantsData[pIdx].reactors[rIdx];
+      r.online = document.getElementById('modalReactorStatus').value === 'online';
+      r.reason = document.getElementById('modalReactorReason').value.trim();
+      r.restart = document.getElementById('modalReactorRestart').value.trim();
+
+      localStorage.setItem('elpriskollen_nuclear_v1', JSON.stringify(nuclearPlantsData));
+      closeReactorModal();
+      renderNuclearPlants();
+    };
+
+    // --- FLERÅRSJÄMFÖRELSE SPOTPRISER SE3 (2024 - 2026) ---
+    const SE3_MONTHLY_HISTORICAL_ORE = {
+      '2024': [79.8, 50.1, 59.3, 55.9, 23.6, 27.1, 20.5, 8.4, 16.4, 22.8, 66.8, 58.1],
+      '2025': [63.2, 77.4, 50.6, 37.5, 42.9, 22.4, 37.1, 48.5, 52.1, 62.6, 69.9, 51.3],
+      '2026': [108.4, 110.2, 58.1, 56.2, 77.1, 77.9, 53.2, 66.4, 87.5, 81.6, 186.98, null]
+    };
+
+    async function renderSpotHistoryComparison() {
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonthIdx = now.getMonth();
+      const curDay = now.getDate();
+      const monthLabels = ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'];
+
+      const data2024 = [...SE3_MONTHLY_HISTORICAL_ORE['2024']];
+      const data2025 = [...SE3_MONTHLY_HISTORICAL_ORE['2025']];
+      const data2026 = [...SE3_MONTHLY_HISTORICAL_ORE['2026']];
+
+      // Försök hämta färskt månadsmedelvärde för innevarande månad från elprisetjustnu.se
+      const sampleDays = [];
+      for (let d = 1; d <= Math.min(curDay, 28); d += Math.max(1, Math.floor(curDay / 6))) {
+        sampleDays.push(d);
+      }
+      if (!sampleDays.includes(curDay)) sampleDays.push(curDay);
+
+      let fetchedSum = 0;
+      let fetchedCount = 0;
+      for (const d of sampleDays) {
+        const dk = `${curYear}-${String(curMonthIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hourly = await getSpotPricesForDate(dk);
+        if (hourly && hourly.length) {
+          const dayAvg = hourly.reduce((a, b) => a + b, 0) / hourly.length;
+          fetchedSum += dayAvg;
+          fetchedCount++;
+        }
+      }
+
+      if (curYear === 2026 && fetchedCount > 0) {
+        data2026[curMonthIdx] = Number((fetchedSum / fetchedCount).toFixed(2));
+      }
+
+      const curMonthName = monthLabels[curMonthIdx].toLowerCase();
+      const currentVal = curYear === 2026 ? data2026[curMonthIdx] : null;
+      const lastYearVal = data2025[curMonthIdx];
+      const forecastBox = document.getElementById('spotMonthForecastBox');
+      const statusBadge = document.getElementById('spotHistoryStatusBadge');
+
+      if (currentVal !== null && lastYearVal) {
+        const diffPct = Math.round(((currentVal - lastYearVal) / lastYearVal) * 100);
+        const diffColor = diffPct > 0 ? 'var(--red)' : 'var(--green)';
+        const diffSign = diffPct > 0 ? '+' : '';
+        forecastBox.innerHTML =
+          `<div style="font-weight:700; font-size:0.95rem; color:var(--text);">Prognos för ${curMonthName}: <span style="color:var(--accent);">${currentVal.toFixed(2).replace('.', ',')} öre/kWh</span></div>` +
+          `<div style="color:var(--muted); margin-top:2px;">Genomsnittligt spotpris hittills under ${curMonthName}. <strong style="color:${diffColor};">${diffSign}${diffPct} %</strong> jämfört med ${curMonthName} 2025 (${lastYearVal.toFixed(2).replace('.', ',')} öre/kWh).</div>`;
+        statusBadge.textContent = 'SE3 • Uppdaterad';
+      }
+
+      const ctx = document.getElementById('spotHistoryChart').getContext('2d');
+      if (spotHistoryChartInstance) spotHistoryChartInstance.destroy();
+
+      spotHistoryChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: monthLabels,
+          datasets: [
+            {
+              label: '2024',
+              data: data2024,
+              borderColor: '#22c55e',
+              backgroundColor: '#22c55e',
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.35
+            },
+            {
+              label: '2025',
+              data: data2025,
+              borderColor: '#ef4444',
+              backgroundColor: '#ef4444',
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.35
+            },
+            {
+              label: '2026 (med prognos)',
+              data: data2026,
+              borderColor: '#38bdf8',
+              backgroundColor: '#38bdf8',
+              borderWidth: 3.2,
+              pointRadius: (ctx) => ctx.dataIndex === curMonthIdx ? 6 : 4,
+              pointBackgroundColor: (ctx) => ctx.dataIndex === curMonthIdx ? '#0f172a' : '#38bdf8',
+              pointBorderWidth: (ctx) => ctx.dataIndex === curMonthIdx ? 3 : 1,
+              tension: 0.35,
+              segment: {
+                borderDash: (ctx) => ctx.p1DataIndex === curMonthIdx ? [6, 5] : undefined
+              }
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#94a3b8' } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ctx.parsed.y !== null ? `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2).replace('.', ',')} öre/kWh` : null
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(51, 65, 85, 0.45)' },
+              ticks: { color: '#94a3b8' }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#334155' },
+              ticks: {
+                color: '#94a3b8',
+                callback: (val) => val + ' öre'
+              }
+            }
+          }
+        }
+      });
     }
 
     // --- UPPDATERA ENERGIFLÖDET & NIBE-KORTET ---
@@ -1070,7 +1559,6 @@
         document.getElementById('nibeModeBadge').style.color = 'var(--green)';
         document.getElementById('nibeSourceSubtitle').textContent = 'Realtidsdata från Nibe 270 / Split via M5Stack RS-485';
       } else {
-        // Realistisk simulering baserad på utetemp och husets totala effekt tills M5Stack är monterad
         const maxNibe = Math.max(0, totalHouseW - 320);
         nibeW = Math.min(maxNibe, Math.round(650 + Math.max(0, 15 - temp) * 45));
         compHz = nibeW > 150 ? Number((28 + (nibeW / 45)).toFixed(1)) : 0;
@@ -1085,7 +1573,6 @@
       const otherWatts = Math.max(0, totalHouseW - nibeW);
       const costPerHour = (totalHouseW / 1000) * currentTotalSekPerKwh;
 
-      // Uppdatera Energiflöde-panel
       document.getElementById('flowGridSpot').textContent = `${currentTotalSekPerKwh.toFixed(2).replace('.', ',')} kr/kWh`;
       document.getElementById('flowGridCostNow').textContent = `${costPerHour.toFixed(2).replace('.', ',')} kr/h just nu`;
       document.getElementById('flowHouseWatts').textContent = `${totalHouseW.toLocaleString('sv-SE')} W`;
@@ -1093,7 +1580,6 @@
       document.getElementById('flowNibeWatts').textContent = `${nibeW.toLocaleString('sv-SE')} W`;
       document.getElementById('flowNibeHz').textContent = `Kompressor: ${compHz.toFixed(1).replace('.', ',')} Hz`;
 
-      // Anpassa flödeshastighet och färg efter belastning
       const line1 = document.getElementById('flowLine1');
       const line2 = document.getElementById('flowLine2');
       const speed1 = totalHouseW > 3500 ? '0.45s' : totalHouseW > 1500 ? '0.85s' : '1.4s';
@@ -1102,7 +1588,6 @@
       line2.style.animationDuration = speed2;
       line1.setAttribute('stroke', totalHouseW > 4000 ? '#eab308' : '#38bdf8');
 
-      // Uppdatera Nibe 3x2-kortet
       document.getElementById('nibeCompHz').textContent = `${compHz.toFixed(1).replace('.', ',')} Hz`;
       document.getElementById('nibeDegreeMin').textContent = `${degreeMin.toFixed(1).replace('.', ',')} DM`;
       document.getElementById('nibeHeaterKw').textContent = `${heaterKw.toFixed(2).replace('.', ',')} kW`;
@@ -1296,7 +1781,7 @@
       if (isNaN(kwh) || kwh <= 0) {
         costInput.value = '';
         hintEl.style.color = 'var(--accent)';
-        hintEl.textContent = `Datum valt: ${dateKey}. Fyll i kWh så räknas kostnaden inkl. dagens spotpris i SE3 ut automatiskt.`;
+        hintEl.textContent = `Datum valt: ${dateKey}. Fyll i kWh så räknas kostnaden inkl. just den dagens spotpris i SE3 ut automatiskt.`;
         return;
       }
 
@@ -1332,7 +1817,7 @@
       }
     }
 
-    // --- MÅNADSHISTORIK ---
+    // --- MÅNADSHISTORIK & MÅNADSVÄLJARE ---
     function loadMonthHistory() {
       try {
         return JSON.parse(localStorage.getItem('elkollen_month_history') || '{}');
@@ -1360,7 +1845,64 @@
       pushToFirebase(history, forceCloudPush);
     }
 
+    function populateMonthYearDropdown() {
+      const select = document.getElementById('manualMonthYearSelect');
+      const now = new Date();
+      const options = [];
+
+      // Visa de senaste 24 månaderna bakåt i tiden (från innevarande månad)
+      for (let i = 0; i < 24; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const ymKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const label = d.toLocaleDateString('sv-SE', { month: 'long', year: 'numeric' });
+        const capLabel = label.charAt(0).toUpperCase() + label.slice(1);
+        options.push(`<option value="${ymKey}" ${ymKey === selectedMonthYearKey ? 'selected' : ''}>${capLabel}</option>`);
+      }
+
+      select.innerHTML = options.join('');
+      select.addEventListener('change', () => {
+        selectedMonthYearKey = select.value;
+        populateManualDayDropdown(selectedMonthYearKey);
+        renderMonthOverview();
+      });
+    }
+
+    function populateManualDayDropdown(ymKey = selectedMonthYearKey, preferredDayNum = null) {
+      const [yStr, mStr] = ymKey.split('-');
+      const year = Number(yStr);
+      const monthIdx = Number(mStr) - 1;
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+      const now = new Date();
+      const isCurrentMonth = (year === now.getFullYear() && monthIdx === now.getMonth());
+      const defaultDay = preferredDayNum || (isCurrentMonth ? now.getDate() : 1);
+
+      const monthShort = new Date(year, monthIdx, 1).toLocaleDateString('sv-SE', { month: 'short' });
+      const select = document.getElementById('manualDaySelect');
+      select.innerHTML = '';
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateKey = `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const opt = document.createElement('option');
+        opt.value = dateKey;
+        opt.textContent = `${d} ${monthShort}`;
+        if (d === defaultDay) opt.selected = true;
+        select.appendChild(opt);
+      }
+
+      selectDayInForm(select.value);
+    }
+
     function selectDayInForm(dateKey) {
+      const ymPart = dateKey.slice(0, 7);
+      if (ymPart !== selectedMonthYearKey) {
+        selectedMonthYearKey = ymPart;
+        document.getElementById('manualMonthYearSelect').value = ymPart;
+        const dayNum = Number(dateKey.slice(8, 10));
+        populateManualDayDropdown(ymPart, dayNum);
+        renderMonthOverview();
+        return;
+      }
+
       const select = document.getElementById('manualDaySelect');
       select.value = dateKey;
       const hist = loadMonthHistory();
@@ -1380,41 +1922,42 @@
       }
     }
 
-    function populateManualDayDropdown() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const select = document.getElementById('manualDaySelect');
-      select.innerHTML = '';
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const opt = document.createElement('option');
-        opt.value = dateKey;
-        opt.textContent = `${d} ${now.toLocaleDateString('sv-SE', { month: 'short' })}`;
-        if (d === now.getDate()) opt.selected = true;
-        select.appendChild(opt);
-      }
-
-      select.addEventListener('change', () => {
-        selectDayInForm(select.value);
-      });
-    }
-
     function renderMonthOverview() {
       const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
+      const currentYmKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const [yStr, mStr] = selectedMonthYearKey.split('-');
+      const year = Number(yStr);
+      const month = Number(mStr) - 1;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const monthName = now.toLocaleDateString('sv-SE', { month: 'long', year: 'numeric' });
+      const monthName = new Date(year, month, 1).toLocaleDateString('sv-SE', { month: 'long', year: 'numeric' });
       const history = loadMonthHistory();
 
       document.getElementById('monthChartHeading').textContent =
-        `Månadens elkostnad dag-för-dag & Förbrukning – ${monthName}`;
+        `Elkostnad dag-för-dag & Förbrukning – ${monthName}`;
+
+      // Beräkna alltid aktuella månadens KPI-kort separat så toppkortet alltid visar innevarande månad
+      let curMonthCost = 0;
+      let curMonthKwh = 0;
+      let curMonthDays = 0;
+      const curDaysCount = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      for (let d = 1; d <= curDaysCount; d++) {
+        const dk = `${currentYmKey}-${String(d).padStart(2, '0')}`;
+        const ent = history[dk];
+        if (ent && (ent.cost > 0 || ent.kwh > 0)) {
+          curMonthCost += ent.cost;
+          curMonthKwh += ent.kwh;
+          curMonthDays++;
+        }
+      }
       document.getElementById('monthCardTitle').textContent =
         `Månaden hittills (${now.toLocaleDateString('sv-SE', { month: 'short' })})`;
+      document.getElementById('monthTotalCostCard').textContent =
+        `${curMonthCost.toFixed(2).replace('.', ',')} kr`;
+      const curAvgPerDay = curMonthDays > 0 ? (curMonthCost / curMonthDays) : 0;
+      document.getElementById('monthTotalSubCard').textContent =
+        `${curMonthKwh.toFixed(1).replace('.', ',')} kWh • ${curMonthDays} dgr (snitt ${curAvgPerDay.toFixed(0)} kr/dag)`;
 
+      // Bygg staplar och linje för vald månad i månadsblocket
       const labels = [];
       const elhandelArr = [];
       const elnatArr = [];
@@ -1423,13 +1966,12 @@
       const kwhLineArr = [];
       const totalValues = [];
 
-      let totalMonthCost = 0;
-      let totalMonthKwh = 0;
+      let totalSelectedCost = 0;
+      let totalSelectedKwh = 0;
       let sumElhandel = 0;
       let sumElnat = 0;
       let sumSkatt = 0;
       let sumMoms = 0;
-      let loggedDaysCount = 0;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -1445,13 +1987,12 @@
           kwhLineArr.push(entry.kwh);
           totalValues.push(entry.cost);
 
-          totalMonthCost += entry.cost;
-          totalMonthKwh += entry.kwh;
+          totalSelectedCost += entry.cost;
+          totalSelectedKwh += entry.kwh;
           sumElhandel += parts.elhandel;
           sumElnat += parts.elnat;
           sumSkatt += parts.skatt;
           sumMoms += parts.moms;
-          loggedDaysCount++;
         } else {
           elhandelArr.push(0);
           elnatArr.push(0);
@@ -1466,16 +2007,10 @@
       document.getElementById('sumElnat').textContent = `${sumElnat.toFixed(2).replace('.', ',')} kr`;
       document.getElementById('sumSkatt').textContent = `${sumSkatt.toFixed(2).replace('.', ',')} kr`;
       document.getElementById('sumMoms').textContent = `${sumMoms.toFixed(2).replace('.', ',')} kr`;
-      document.getElementById('sumKwhPill').textContent = `${totalMonthKwh.toFixed(1).replace('.', ',')} kWh`;
+      document.getElementById('sumKwhPill').textContent = `${totalSelectedKwh.toFixed(1).replace('.', ',')} kWh`;
 
       document.getElementById('monthChartSummary').textContent =
-        `Totalt hittills: ${totalMonthCost.toFixed(2).replace('.', ',')} kr (${totalMonthKwh.toFixed(1).replace('.', ',')} kWh)`;
-      document.getElementById('monthTotalCostCard').textContent =
-        `${totalMonthCost.toFixed(2).replace('.', ',')} kr`;
-
-      const avgPerDay = loggedDaysCount > 0 ? (totalMonthCost / loggedDaysCount) : 0;
-      document.getElementById('monthTotalSubCard').textContent =
-        `${totalMonthKwh.toFixed(1).replace('.', ',')} kWh • ${loggedDaysCount} dgr (snitt ${avgPerDay.toFixed(0)} kr/dag)`;
+        `Totalt (${monthName}): ${totalSelectedCost.toFixed(2).replace('.', ',')} kr (${totalSelectedKwh.toFixed(1).replace('.', ',')} kWh)`;
 
       const ctx = document.getElementById('monthChart').getContext('2d');
       if (monthChartInstance) monthChartInstance.destroy();
@@ -1602,6 +2137,211 @@
                 color: '#22c55e',
                 callback: (val) => val + ' kWh'
               }
+            }
+          }
+        }
+      });
+
+      renderYearOverview();
+    }
+
+    // --- ÅRSÖVERSIKT MED ÅRSVÄLJARE ---
+    function populateYearOverviewDropdown() {
+      const select = document.getElementById('yearOverviewSelect');
+      if (!select) return;
+      const nowYear = new Date().getFullYear();
+      const history = loadMonthHistory();
+      const yearsSet = new Set([nowYear, nowYear - 1, nowYear - 2]);
+      Object.keys(history).forEach(dk => {
+        const y = Number(dk.slice(0, 4));
+        if (y >= 2020 && y <= 2100) yearsSet.add(y);
+      });
+      const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+      select.innerHTML = sortedYears.map(y =>
+        `<option value="${y}" ${y === selectedOverviewYear ? 'selected' : ''}>${y}</option>`
+      ).join('');
+    }
+
+    function renderYearOverview() {
+      const canvas = document.getElementById('yearChart');
+      if (!canvas) return;
+      populateYearOverviewDropdown();
+
+      const year = Number(selectedOverviewYear) || new Date().getFullYear();
+      const history = loadMonthHistory();
+      const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'];
+
+      document.getElementById('yearChartHeading').textContent = `Årsöversikt – Elkostnad & Förbrukning (${year})`;
+
+      const elhandelArr = new Array(12).fill(0);
+      const elnatArr = new Array(12).fill(0);
+      const skattArr = new Array(12).fill(0);
+      const momsArr = new Array(12).fill(0);
+      const kwhArr = new Array(12).fill(0);
+      const totalMonthCostArr = new Array(12).fill(0);
+
+      let yearTotalCost = 0;
+      let yearTotalKwh = 0;
+      let yearSumElhandel = 0;
+      let yearSumElnat = 0;
+      let yearSumSkatt = 0;
+      let yearSumMoms = 0;
+
+      Object.keys(history).forEach(dateKey => {
+        if (!dateKey.startsWith(`${year}-`)) return;
+        const entry = history[dateKey];
+        if (!entry || (!entry.cost && !entry.kwh)) return;
+
+        const mIdx = Number(dateKey.slice(5, 7)) - 1;
+        if (mIdx < 0 || mIdx > 11) return;
+
+        const parts = calculateCostBreakdown(entry.kwh, entry.cost);
+        elhandelArr[mIdx] = Number((elhandelArr[mIdx] + parts.elhandel).toFixed(2));
+        elnatArr[mIdx] = Number((elnatArr[mIdx] + parts.elnat).toFixed(2));
+        skattArr[mIdx] = Number((skattArr[mIdx] + parts.skatt).toFixed(2));
+        momsArr[mIdx] = Number((momsArr[mIdx] + parts.moms).toFixed(2));
+        kwhArr[mIdx] = Number((kwhArr[mIdx] + (entry.kwh || 0)).toFixed(1));
+        totalMonthCostArr[mIdx] = Number((totalMonthCostArr[mIdx] + (entry.cost || 0)).toFixed(2));
+
+        yearTotalCost += (entry.cost || 0);
+        yearTotalKwh += (entry.kwh || 0);
+        yearSumElhandel += parts.elhandel;
+        yearSumElnat += parts.elnat;
+        yearSumSkatt += parts.skatt;
+        yearSumMoms += parts.moms;
+      });
+
+      const activeMonthsCount = totalMonthCostArr.filter((c, i) => c > 0 || kwhArr[i] > 0).length;
+      const avgCostPerMonth = activeMonthsCount > 0 ? (yearTotalCost / activeMonthsCount) : 0;
+      const avgKwhPerMonth = activeMonthsCount > 0 ? (yearTotalKwh / activeMonthsCount) : 0;
+
+      document.getElementById('yearSumElhandel').textContent = `${yearSumElhandel.toFixed(2).replace('.', ',')} kr`;
+      document.getElementById('yearSumElnat').textContent = `${yearSumElnat.toFixed(2).replace('.', ',')} kr`;
+      document.getElementById('yearSumSkatt').textContent = `${yearSumSkatt.toFixed(2).replace('.', ',')} kr`;
+      document.getElementById('yearSumMoms').textContent = `${yearSumMoms.toFixed(2).replace('.', ',')} kr`;
+      document.getElementById('yearSumKwhPill').textContent = `${yearTotalKwh.toFixed(1).replace('.', ',')} kWh`;
+      document.getElementById('yearAvgMonthPill').textContent = `${Math.round(avgCostPerMonth).toLocaleString('sv-SE')} kr • ${Math.round(avgKwhPerMonth).toLocaleString('sv-SE')} kWh`;
+
+      document.getElementById('yearChartSummary').textContent =
+        `Totalt ${year}: ${yearTotalCost.toFixed(2).replace('.', ',')} kr (${yearTotalKwh.toFixed(1).replace('.', ',')} kWh)`;
+
+      const kwhLineData = kwhArr.map(v => v > 0 ? v : null);
+
+      const ctx = canvas.getContext('2d');
+      if (yearChartInstance) yearChartInstance.destroy();
+
+      yearChartInstance = new Chart(ctx, {
+        data: {
+          labels: monthNamesShort,
+          datasets: [
+            {
+              type: 'line',
+              label: 'Förbrukning (kWh)',
+              data: kwhLineData,
+              borderColor: '#22c55e',
+              backgroundColor: '#22c55e',
+              borderWidth: 2.5,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              tension: 0.3,
+              spanGaps: true,
+              yAxisID: 'yKwh',
+              order: 1
+            },
+            {
+              type: 'bar',
+              label: 'Elhandel (Bixia)',
+              data: elhandelArr,
+              backgroundColor: '#38bdf8',
+              stack: 'yearCostStack',
+              yAxisID: 'yCost',
+              order: 2
+            },
+            {
+              type: 'bar',
+              label: 'Elnät (Ellevio)',
+              data: elnatArr,
+              backgroundColor: '#a855f7',
+              stack: 'yearCostStack',
+              yAxisID: 'yCost',
+              order: 2
+            },
+            {
+              type: 'bar',
+              label: 'Energiskatt',
+              data: skattArr,
+              backgroundColor: '#eab308',
+              stack: 'yearCostStack',
+              yAxisID: 'yCost',
+              order: 2
+            },
+            {
+              type: 'bar',
+              label: 'Moms (25%)',
+              data: momsArr,
+              backgroundColor: '#64748b',
+              borderRadius: { topLeft: 4, topRight: 4 },
+              stack: 'yearCostStack',
+              yAxisID: 'yCost',
+              order: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          onClick: (evt, elements) => {
+            if (elements.length > 0) {
+              const mIdx = elements[0].index;
+              const ymKey = `${year}-${String(mIdx + 1).padStart(2, '0')}`;
+              selectedMonthYearKey = ymKey;
+              const mySel = document.getElementById('manualMonthYearSelect');
+              if ([...mySel.options].some(o => o.value === ymKey)) {
+                mySel.value = ymKey;
+              }
+              populateManualDayDropdown(ymKey, 1);
+              renderMonthOverview();
+              document.getElementById('monthChartHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          },
+          plugins: {
+            legend: { display: true, labels: { color: '#94a3b8' } },
+            tooltip: {
+              callbacks: {
+                footer: (items) => {
+                  const idx = items[0].dataIndex;
+                  const tot = totalMonthCostArr[idx];
+                  const kwh = kwhArr[idx];
+                  if (tot === 0 && kwh === 0) return 'Ingen data sparad för denna månad';
+                  return `Totalkostnad ${monthNamesShort[idx]} ${year}: ${tot.toFixed(2).replace('.', ',')} kr`;
+                },
+                label: (ctx) => {
+                  if (ctx.dataset.yAxisID === 'yKwh') {
+                    if (ctx.parsed.y === null) return null;
+                    return `Förbrukning: ${ctx.parsed.y.toFixed(1).replace('.', ',')} kWh`;
+                  }
+                  return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2).replace('.', ',')} kr`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#94a3b8' } },
+            yCost: {
+              type: 'linear',
+              position: 'left',
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: '#334155' },
+              ticks: { color: '#38bdf8', callback: (val) => val + ' kr' }
+            },
+            yKwh: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#22c55e', callback: (val) => val + ' kWh' }
             }
           }
         }
@@ -2260,6 +3000,13 @@
     document.getElementById('hwVersionSelect').addEventListener('change', toggleHwVersionUI);
     document.getElementById('pairHwBtn').addEventListener('click', pairHomeWizardV2);
     document.getElementById('manualDayKwh').addEventListener('input', autoCalculateManualDayCost);
+    document.getElementById('manualDaySelect').addEventListener('change', () => {
+      selectDayInForm(document.getElementById('manualDaySelect').value);
+    });
+    document.getElementById('yearOverviewSelect').addEventListener('change', (e) => {
+      selectedOverviewYear = Number(e.target.value);
+      renderYearOverview();
+    });
 
     document.getElementById('saveManualDayBtn').addEventListener('click', async () => {
       const dateKey = document.getElementById('manualDaySelect').value;
@@ -2392,11 +3139,14 @@
       updateCalculator();
     });
 
+    populateMonthYearDropdown();
     populateManualDayDropdown();
+    renderNuclearPlants();
     loadSavedSettings();
     renderMonthOverview();
     fetchPrices();
     fetchWeatherDonso();
+    renderSpotHistoryComparison();
   </script>
 </body>
 </html>
